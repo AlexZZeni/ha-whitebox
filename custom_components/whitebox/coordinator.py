@@ -34,7 +34,7 @@ class WhiteboxCoordinator(DataUpdateCoordinator[WhiteboxData]):
             hass,
             _LOGGER,
             config_entry=entry,
-            name=f"{DOMAIN} {client.code}",
+            name=f"{DOMAIN} {client.masked_code}",
             update_interval=UPDATE_INTERVAL,
         )
         self.client = client
@@ -54,6 +54,8 @@ class WhiteboxCoordinator(DataUpdateCoordinator[WhiteboxData]):
                 self._month_at = now
             except WhiteboxError as err:
                 # Mantém o último total do mês; os sensores do dia seguem funcionando.
-                _LOGGER.warning("Erro ao ler o total do mês de %s: %s", self.client.code, err)
+                _LOGGER.warning(
+                    "Erro ao ler o total do mês de %s: %s", self.client.masked_code, err
+                )
 
         return WhiteboxData(day=day, month=self._month)

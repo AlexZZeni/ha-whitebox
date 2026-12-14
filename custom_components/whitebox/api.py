@@ -6,7 +6,6 @@ Não é uma API oficial: se o site mudar, é aqui que a integração quebra.
 
 from __future__ import annotations
 
-import asyncio
 import json
 import re
 from typing import Any
@@ -62,17 +61,22 @@ class WhiteboxClient:
         self._session = session
         self.code = code
 
+    @property
+    def masked_code(self) -> str:
+        """Código para logs e mensagens: quem tem o código completo lê o medidor."""
+        return f"…{self.code[-4:]}"
+
     async def _get(self, path: str, params: dict[str, Any] | None = None) -> aiohttp.ClientResponse:
         try:
             resp = await self._session.get(
                 f"{BASE_URL}{path}", params=params, timeout=_TIMEOUT, allow_redirects=False
             )
-        except (aiohttp.ClientError, asyncio.TimeoutError) as err:
+        except (TimeoutError, aiohttp.ClientError) as err:
             raise WhiteboxConnectionError(str(err)) from err
         # Código desconhecido redireciona para a tela de login.
         if resp.status in (301, 302, 303):
             resp.release()
-            raise WhiteboxInvalidCode(self.code)
+            raise WhiteboxInvalidCode(self.masked_code)
         if resp.status != 200:
             resp.release()
             raise WhiteboxConnectionError(f"HTTP {resp.status}")
@@ -88,7 +92,7 @@ class WhiteboxClient:
         except (aiohttp.ClientError, ValueError) as err:
             raise WhiteboxConnectionError(f"Resposta inválida: {err}") from err
         if not isinstance(data, dict) or not data.get("Sucesso"):
-            raise WhiteboxInvalidCode(self.code)
+            raise WhiteboxInvalidCode(self.masked_code)
         return data
 
     async def fetch_info(self) -> dict[str, str]:

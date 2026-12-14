@@ -111,7 +111,11 @@ SENSORS: tuple[WhiteboxSensorDescription, ...] = (
         value_fn=_active_total,
     ),
     *_per_phase(
-        "apparent_power", "aparente", UnitOfApparentPower.VOLT_AMPERE, SensorDeviceClass.APPARENT_POWER, 0
+        "apparent_power",
+        "aparente",
+        UnitOfApparentPower.VOLT_AMPERE,
+        SensorDeviceClass.APPARENT_POWER,
+        0,
     ),
     WhiteboxSensorDescription(
         key="apparent_power_total",
@@ -123,7 +127,11 @@ SENSORS: tuple[WhiteboxSensorDescription, ...] = (
         value_fn=_last("aparente", "Soma vetorial"),
     ),
     *_per_phase(
-        "reactive_power", "reativa", UnitOfReactivePower.VOLT_AMPERE_REACTIVE, SensorDeviceClass.REACTIVE_POWER, 0
+        "reactive_power",
+        "reativa",
+        UnitOfReactivePower.VOLT_AMPERE_REACTIVE,
+        SensorDeviceClass.REACTIVE_POWER,
+        0,
     ),
     WhiteboxSensorDescription(
         key="reactive_power_total",
