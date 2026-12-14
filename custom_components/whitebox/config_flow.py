@@ -10,7 +10,7 @@ from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
 from homeassistant.const import CONF_NAME
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
-from .api import WhiteboxClient, WhiteboxError, WhiteboxInvalidCode, extract_code
+from .api import BASE_URL, WhiteboxClient, WhiteboxError, WhiteboxInvalidCode, extract_code
 from .const import CONF_CODE, CONF_LINK, CONF_SERIAL, DOMAIN
 
 STEP_USER_SCHEMA = vol.Schema(
@@ -53,4 +53,6 @@ class WhiteboxConfigFlow(ConfigFlow, domain=DOMAIN):
             step_id="user",
             data_schema=self.add_suggested_values_to_schema(STEP_USER_SCHEMA, user_input),
             errors=errors,
+            # O hassfest não aceita URLs nas traduções: o exemplo entra como placeholder.
+            description_placeholders={"example_url": f"{BASE_URL}/XXXXXXXXXXXX/"},
         )

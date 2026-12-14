@@ -37,7 +37,32 @@ de baixo. Não use o **Consumo mês** no painel Energia.
 
 ## Desenvolvimento
 
+Precisa de Python 3.14 (exigido pelo `pytest-homeassistant-custom-component` fixado).
+
 ```sh
-python -m venv venv && ./venv/bin/pip install pytest-homeassistant-custom-component
-./venv/bin/pytest
+python3.14 -m venv .venv
+./.venv/bin/pip install -r requirements_test.txt -r requirements_lint.txt
+./.venv/bin/ruff check . && ./.venv/bin/ruff format --check .
+./.venv/bin/pytest
 ```
+
+Os testes usam um código de link e um número de série fictícios. Não coloque o link de um medidor real no
+repositório: quem tem o código lê os dados do medidor. Pelo mesmo motivo, logs e mensagens de erro mostram só
+os 4 últimos caracteres do código.
+
+### CI
+
+O workflow [CI](.github/workflows/ci.yml) roda em todo PR, a cada push no `main` e toda segunda-feira:
+
+| Check | O que faz |
+|---|---|
+| Ruff | lint (inclui as regras de segurança do Bandit) e formatação |
+| Testes | pytest com o Home Assistant fixado em `requirements_test.txt` |
+| hassfest | validador de integrações do Home Assistant |
+| HACS | validador do HACS (o check `brands` fica de fora: a integração não tem ícone próprio) |
+
+As versões das ferramentas e das actions são fixadas e o Dependabot abre PRs mensais para atualizá-las.
+
+## Licença
+
+[MIT](LICENSE).

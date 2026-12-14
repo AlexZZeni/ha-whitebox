@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "ISSO Digital White Box",
-        "description": "Cole o link público do medidor, por exemplo https://whitebox.isso.digital/XXXXXXXXXXXX/",
+        "description": "Cole o link público do medidor, por exemplo {example_url}",
         "data": {
           "link": "Link público ou código",
           "name": "Nome"

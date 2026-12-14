@@ -2,3 +2,22 @@
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+# Menor Python do HA 2024.11 (hacs.json); o código usa `type X = ...` (3.12+).
+target-version = "py312"
+
+[tool.ruff.lint]
+# S = regras de segurança do Bandit.
+select = ["E", "F", "W", "I", "B", "UP", "BLE", "S"]
+
+[tool.ruff.lint.isort]
+# Mesmo estilo das integrações do Home Assistant.
+force-sort-within-sections = true
+combine-as-imports = true
+known-first-party = ["homeassistant"]
+known-local-folder = ["custom_components"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
