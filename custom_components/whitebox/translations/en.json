@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "ISSO Digital White Box",
-        "description": "Paste the public link of the meter, e.g. https://whitebox.isso.digital/XXXXXXXXXXXX/",
+        "description": "Paste the public link of the meter, e.g. {example_url}",
         "data": {
           "link": "Public link or code",
           "name": "Name"

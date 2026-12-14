@@ -49,6 +49,7 @@ async def test_config_flow_creates_entry(hass: HomeAssistant, aioclient_mock):
         DOMAIN, context={"source": config_entries.SOURCE_USER}
     )
     assert result["type"] is FlowResultType.FORM
+    assert result["description_placeholders"] == {"example_url": f"{BASE_URL}/XXXXXXXXXXXX/"}
 
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"],
