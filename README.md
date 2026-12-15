@@ -63,6 +63,15 @@ O workflow [CI](.github/workflows/ci.yml) roda em todo PR, a cada push no `main`
 
 As versões das ferramentas e das actions são fixadas e o Dependabot abre PRs mensais para atualizá-las.
 
+### Como lançar uma versão
+
+1. Em um PR, suba o `version` em [manifest.json](custom_components/whitebox/manifest.json).
+2. Faça o merge no `main`.
+
+Com todos os checks verdes, o job **Release** do CI cria a tag `vX.Y.Z` e a release no GitHub, com as notas
+geradas a partir dos PRs. Se a versão do manifest já tiver release, ele não faz nada. O HACS oferece a release
+nova como atualização; merges sem mudança de versão não chegam aos usuários.
+
 ## Licença
 
 [MIT](LICENSE).
